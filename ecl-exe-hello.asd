@@ -8,7 +8,7 @@
   :depends-on ()
 
   :serial t
-  :components (:components ((:file "main")))
+  :components ((:file "main"))
 
   :build-operation "asdf:program-op"
   :build-pathname "ecl-exe-hello.exe"
