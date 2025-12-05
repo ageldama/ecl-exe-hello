@@ -1,4 +1,17 @@
-* TODO 그냥 ecl에서 외부의존성 없는 실행파일 만들기
+* DONE 그냥 ecl에서 외부의존성 없는 실행파일 만들기 [1/1]
+  CLOSED: [2025-12-05 Fri 20:42]
+
+  1) sbcl은 바로 성공.
+
+  2) [X] ecl은 asdf:make 만으로 빌드는하는데,
+     - 실행되고, program-entry 실행 않음.
+
+     - 그냥 compile-file / c:build-program 스크립트 짜서 실행하니 잘
+       됨. ㅎㅎ (<= asdf:make-은 포기)
 
 
 * TODO quicklisp 의존성 있는 exe 만들기
+
+
+
+* TODO compile-file / c:build-program + asdf:find-component, asdf:component-children 자동조합하기

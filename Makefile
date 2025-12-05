@@ -21,19 +21,20 @@ rebuild-exe: clean build-$(LISP_IMPL)-exe  ## clean & rebuild
 
 
 build-sbcl-exe: ## build exe using sbcl
-	$(SBCL) --eval "(progn (require :asdf) (require :quicklisp))" \
-	    --eval "(progn (asdf:make :ecl-exe-hello))" \
-	    --quit
+	$(SBCL) \
+		--eval "(progn (require :asdf) (require :quicklisp))" \
+		--eval "(progn (asdf:make :ecl-exe-hello))" \
+		--quit
 	$(LS) -lh ecl-exe-hello.exe
 
 
 
 build-ecl-exe: ## build exe using ccl
-	$(ECL) --eval "(progn (require :asdf) (require :quicklisp))" \
-	    --eval "(progn (asdf:make :ecl-exe-hello) (quit))"
+	$(ECL) \
+		--eval "(progn (require :asdf) (require :quicklisp))" \
+		--eval "(load #p\"build-ecl.lisp\")" \
+		--eval "(quit)"
 	$(LS) -lh ecl-exe-hello.exe
-
-
 
 
 
