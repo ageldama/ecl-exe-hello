@@ -32,7 +32,8 @@ build-sbcl-exe: ## build exe using sbcl
 build-ecl-exe: ## build exe using ccl
 	$(ECL) \
 		--eval "(progn (require :asdf) (require :quicklisp))" \
-		--eval "(load #p\"build-ecl.lisp\")" \
+		--eval "(asdf:load-system :ecl-exe-hello)" \
+		--eval "(asdf:make-build :ecl-exe-hello :type :program                  :monolithic t :move-here #p\"./\" :epilogue-code '(progn (ecl-exe-hello:main) (quit)))" \
 		--eval "(quit)"
 	$(LS) -lh ecl-exe-hello.exe
 
