@@ -11,5 +11,6 @@
 
 (defun main (&rest args)
   (declare (ignore argS))
-  (format t "Hello, ECL!~%"))
+  (format t "Hello, ECL! ~a~%"
+          (md5:md5sum-string "foobar")))
 

@@ -10,8 +10,12 @@
        됨. ㅎㅎ (<= asdf:make-은 포기)
 
 
-* TODO quicklisp 의존성 있는 exe 만들기
+* DONE quicklisp 의존성 있는 exe 만들기
+  CLOSED: [2025-12-05 Fri 20:48]
+  - asdf:make-build 성공
+    - 의존성도 잘 먹음.
 
 
 
-* TODO compile-file / c:build-program + asdf:find-component, asdf:component-children 자동조합하기
+* CANCELLED compile-file / c:build-program + asdf:find-component, asdf:component-children 자동조합하기
+  CLOSED: [2025-12-05 Fri 20:47]

@@ -5,7 +5,7 @@
   :license  "UNLICENSED"
   :version "0.0.1"
 
-  :depends-on ()
+  :depends-on (:md5)
 
   :serial t
   :components ((:file "main"))
