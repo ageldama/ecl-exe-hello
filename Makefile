@@ -3,7 +3,7 @@ RM ?=rm
 LS ?=ls
 FIND ?=find
 SBCL ?=sbcl
-CCL ?=ccl
+ECL ?=ecl
 
 LISP_IMPL ?=sbcl
 
@@ -20,22 +20,22 @@ rebuild-exe: clean build-$(LISP_IMPL)-exe  ## clean & rebuild
 
 build-ccl-exe: ## build exe using ccl
 	$(CCL) --eval "(progn (require :asdf) (require :quicklisp))" \
---eval "(progn (ql:quickload :missavws-dnldr) (asdf:make :missavws-dnldr) (quit))"
-	$(LS) -lh missavws-dnldr
+--eval "(progn (asdf:make :ecl-exe-hello) (quit))"
+	$(LS) -lh ecl-exe-hello.exe
 
 
 
 
 build-sbcl-exe: ## build exe using sbcl
 	$(SBCL) --eval "(progn (require :asdf) (require :quicklisp))" \
---eval "(progn (ql:quickload :missavws-dnldr) (asdf:make :missavws-dnldr))" \
-		--quit
-	$(LS) -lh missavws-dnldr
+	    --eval "(progn (asdf:make :ecl-exe-hello))" \
+	    --quit
+	$(LS) -lh ecl-exe-hello.exe
 
 
 
 clean: ## remove built exe
-	-$(RM) missavws-dnldr
+	-$(RM) ecl-exe-hello.exe
 	-$(FIND) . -type f -name '*.fasl' -exec $(RM) -v {} \;
 
 
