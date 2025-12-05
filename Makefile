@@ -18,12 +18,6 @@ help: ## Show this help
 
 rebuild-exe: clean build-$(LISP_IMPL)-exe  ## clean & rebuild
 
-build-ccl-exe: ## build exe using ccl
-	$(CCL) --eval "(progn (require :asdf) (require :quicklisp))" \
---eval "(progn (asdf:make :ecl-exe-hello) (quit))"
-	$(LS) -lh ecl-exe-hello.exe
-
-
 
 
 build-sbcl-exe: ## build exe using sbcl
@@ -31,6 +25,15 @@ build-sbcl-exe: ## build exe using sbcl
 	    --eval "(progn (asdf:make :ecl-exe-hello))" \
 	    --quit
 	$(LS) -lh ecl-exe-hello.exe
+
+
+
+build-ecl-exe: ## build exe using ccl
+	$(ECL) --eval "(progn (require :asdf) (require :quicklisp))" \
+	    --eval "(progn (asdf:make :ecl-exe-hello) (quit))"
+	$(LS) -lh ecl-exe-hello.exe
+
+
 
 
 

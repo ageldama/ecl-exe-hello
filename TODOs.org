@@ -1,0 +1,4 @@
+* TODO 그냥 ecl에서 외부의존성 없는 실행파일 만들기
+
+
+* TODO quicklisp 의존성 있는 exe 만들기
